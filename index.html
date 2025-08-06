@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Bipolar Together - Interactive Education Program</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Therapeutic Color Palette */
+            --primary-calm: #6B8E9F;
+            --secondary-warm: #E8D5C4;
+            --accent-hope: #87CEEB;
+            --neutral-safe: #F5F5F0;
+            --text-primary: #2C3E50;
+            --text-secondary: #5A6C7D;
+            --success-green: #8BC34A;
+            --warning-soft: #FFB74D;
+            --error-gentle: #EF9A9A;
+            --shadow-soft: rgba(0, 0, 0, 0.08);
+            --border-subtle: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Oxygen', sans-serif;
+            background: linear-gradient(135deg, #F5F7FA 0%, #C3CFE2 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px var(--shadow-soft);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-calm), var(--accent-hope));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: var(--primary-calm);
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .nav-pills {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-pill {
+            padding: 0.5rem 1rem;
+            background: var(--neutral-safe);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .nav-pill:hover {
+            background: var(--secondary-warm);
+            transform: translateY(-2px);
+        }
+
+        .nav-pill.active {
+            background: var(--primary-calm);
+            color: white;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Welcome Section */
+        .welcome-card {
+            background: white;
+            border-radius: 20px;
+            padding: clamp(1.5rem, 5vw, 3rem);
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px var(--shadow-soft);
+            text-align: center;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-card h2 {
+            color: var(--primary-calm);
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 1rem;
+        }
+
+        .welcome-card p {
+            color: var(--text-secondary);
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, var(--primary-calm), var(--accent-hope));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(107, 142, 159, 0.3);
+        }
+
+        .start-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(107, 142, 159, 0.4);
+        }
+
+        /* Session Cards */
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .session-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px var(--shadow-soft);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .session-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-calm), var(--accent-hope));
+        }
+
+        .session-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(107, 142, 159, 0.2);
+        }
+
+        .session-number {
+            display: inline-block;
+            background: var(--accent-hope);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .session-title {
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .session-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .session-activities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .activity-tag {
+            background: var(--neutral-safe);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Session Content (Hidden by default) */
+        .session-content {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: clamp(1.5rem, 4vw, 3rem);
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px var(--shadow-soft);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .session-content.active {
+            display: block;
+        }
+
+        .back-button {
+            background: var(--neutral-safe);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: var(--secondary-warm);
+        }
+
+        /* Interactive Elements */
+        .interactive-section {
+            background: linear-gradient(135deg, #F8F9FA, #E9ECEF);
+            border-radius: 15px;
+            padding: clamp(1rem, 3vw, 2rem);
+            margin: 2rem 0;
+        }
+
+        .interactive-title {
+            color: var(--primary-calm);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quiz-option {
+            background: white;
+            border: 2px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-calm);
+            background: var(--neutral-safe);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--success-green);
+            background: rgba(139, 195, 74, 0.1);
+        }
+
+        /* Mood Thermometer */
+        .mood-thermometer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: stretch;
+            padding: 1rem;
+            background: white;
+            border-radius: 15px;
+            margin: 2rem 0;
+            gap: 0.5rem;
+        }
+
+        .mood-level {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1 1 120px;
+            min-width: 120px;
+        }
+
+        .mood-level:hover {
+            transform: scale(1.05);
+        }
+
+        .mood-level.euthymia {
+            background: linear-gradient(135deg, #81C784, #AED581);
+            color: white;
+        }
+
+        .mood-level.hypomania {
+            background: linear-gradient(135deg, #FFD54F, #FFB74D);
+            color: white;
+        }
+
+        .mood-level.mania {
+            background: linear-gradient(135deg, #FF8A65, #FF7043);
+            color: white;
+        }
+
+        .mood-level.depression {
+            background: linear-gradient(135deg, #90CAF9, #64B5F6);
+            color: white;
+        }
+
+        .mood-level.mixed {
+            background: linear-gradient(135deg, #CE93D8, #BA68C8);
+            color: white;
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px var(--shadow-soft);
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(107, 142, 159, 0.2);
+        }
+
+        .resource-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-title {
+            color: var(--primary-calm);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-link {
+            color: var(--accent-hope);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Crisis Plan */
+        .crisis-box {
+            background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+            border: 2px solid #EF9A9A;
+            border-radius: 15px;
+            padding: clamp(1rem, 3vw, 2rem);
+            margin: 2rem 0;
+        }
+
+        .crisis-title {
+            color: #C62828;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .crisis-number {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: #C62828;
+            font-weight: bold;
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+
+        /* Progress Tracker */
+        .progress-tracker {
+            background: white;
+            border-radius: 15px;
+            padding: clamp(1rem, 3vw, 2rem);
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px var(--shadow-soft);
+        }
+
+        .progress-bar {
+            background: var(--neutral-safe);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary-calm), var(--accent-hope));
+            height: 100%;
+            width: 0%;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Form Elements */
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-calm);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            margin-top: 4rem;
+            padding: 2rem 1rem;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .header-content {
+                text-align: center;
+            }
+
+            .logo {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-pills {
+                width: 100%;
+            }
+
+            .nav-pill {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .sessions-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .mood-thermometer {
+                flex-direction: column;
+            }
+
+            .mood-level {
+                min-width: 100%;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.2rem;
+            }
+
+            .session-title {
+                font-size: 1.1rem;
+            }
+
+            .container {
+                margin: 1rem auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-pills {
+                gap: 0.3rem;
+            }
+
+            .nav-pill {
+                font-size: 0.8rem;
+                padding: 0.35rem 0.7rem;
+            }
+
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        button:focus,
+        a:focus,
+        input:focus,
+        textarea:focus {
+            outline: 3px solid var(--accent-hope);
+            outline-offset: 2px;
+        }
+
+        /* Touch-friendly targets */
+        @media (pointer: coarse) {
+            .nav-pill,
+            .start-button,
+            .back-button,
+            .quiz-option,
+            .mood-level {
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🧠</div>
+                <h1>Understanding Bipolar Together</h1>
+            </div>
+            <nav class="nav-pills" role="navigation">
+                <button class="nav-pill active" onclick="showSection('home', this)" aria-label="Home">Home</button>
+                <button class="nav-pill" onclick="showSection('sessions', this)" aria-label="Sessions">Sessions</button>
+                <button class="nav-pill" onclick="showSection('resources', this)" aria-label="Resources">Resources</button>
+                <button class="nav-pill" onclick="showSection('crisis', this)" aria-label="Crisis Plan">Crisis Plan</button>
+                <button class="nav-pill" onclick="showSection('progress', this)" aria-label="My Progress">My Progress</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Welcome Section -->
+        <div id="home-section" class="section">
+            <div class="welcome-card">
+                <h2>Welcome to Your Journey of Understanding</h2>
+                <p>This interactive program is designed for individuals with bipolar disorder and their loved ones. Together, we'll explore, learn, and build skills for living well.</p>
+                <button class="start-button" onclick="showSection('sessions', document.querySelector('.nav-pill:nth-child(2)'))">Begin Your Journey</button>
+            </div>
+
+            <!-- Breaking the Stigma Section -->
+            <div style="background: linear-gradient(135deg, #F8F9FA, #E3F2FD); border-radius: 20px; padding: clamp(1.5rem, 4vw, 2.5rem); margin: 2rem 0; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+                <h2 style="color: var(--primary-calm); font-size: clamp(1.3rem, 3vw, 1.8rem); margin-bottom: 1.5rem; text-align: center;">
+                    💔 Breaking the Silence: Why This Journey Matters
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div style="background: white; padding: 1.5rem; border-radius: 15px; border-left: 4px solid var(--primary-calm);">
+                        <h3 style="color: var(--text-primary); font-size: 1.1rem; margin-bottom: 0.8rem;">The Hidden Weight of Stigma</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">
+                            <strong>2.8% of adults</strong> live with bipolar disorder, yet face a "double burden" – managing both their condition and society's misconceptions. 
+                            This leads to an average <strong>6-10 year delay</strong> in seeking treatment.
+                        </p>
+                    </div>
+                    
+                    <div style="background: white; padding: 1.5rem; border-radius: 15px; border-left: 4px solid var(--accent-hope);">
+                        <h3 style="color: var(--text-primary); font-size: 1.1rem; margin-bottom: 0.8rem;">The Cost of Misunderstanding</h3>
+                        <ul style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; margin-left: 1.2rem;">
+                            <li>60% experience workplace discrimination</li>
+                            <li>Social isolation from friends and family</li>
+                            <li>Healthcare providers dismissing concerns</li>
+                            <li>Self-stigma preventing help-seeking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="start-button" onclick="showSection('sessions', document.querySelector('.nav-pill:nth-child(2)'))">Start Breaking Barriers Today</button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="sessions-grid">
+                <div class="session-card">
+                    <div class="session-number">6</div>
+                    <div class="session-title">Interactive Sessions</div>
+                    <div class="session-description">Comprehensive modules covering all aspects of bipolar disorder</div>
+                </div>
+                <div class="session-card">
+                    <div class="session-number">🎯</div>
+                    <div class="session-title">Practical Skills</div>
+                    <div class="session-description">Learn mood tracking, crisis planning, and communication strategies</div>
+                </div>
+                <div class="session-card">
+                    <div class="session-number">💪</div>
+                    <div class="session-title">Support Network</div>
+                    <div class="session-description">Connect with resources and build your support system</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sessions Section -->
+        <div id="sessions-section" class="section" style="display: none;">
+            <div class="sessions-grid">
+                <!-- Session 1 -->
+                <div class="session-card" onclick="openSession(1)">
+                    <div class="session-number">1</div>
+                    <div class="session-title">Foundations & Myth-Busting</div>
+                    <div class="session-description">Understanding bipolar disorder basics and challenging common misconceptions</div>
+                    <div class="session-activities">
+                        <span class="activity-tag">Interactive Quiz</span>
+                        <span class="activity-tag">Myth vs Reality</span>
+                        <span class="activity-tag">Stigma Discussion</span>
+                    </div>
+                </div>
+
+                <!-- Session 2 -->
+                <div class="session-card" onclick="openSession(2)">
+                    <div class="session-number">2</div>
+                    <div class="session-title">Spotting the Episode</div>
+                    <div class="session-description">Learn to recognize different mood states and their symptoms</div>
+                    <div class="session-activities">
+                        <span class="activity-tag">Mood Thermometer</span>
+                        <span class="activity-tag">Symptom Checklist</span>
+                        <span class="activity-tag">Case Studies</span>
+                    </div>
+                </div>
+
+                <!-- Session 3 -->
+                <div class="session-card" onclick="openSession(3)">
+                    <div class="session-number">3</div>
+                    <div class="session-title">Causes, Triggers & Warning Signs</div>
+                    <div class="session-description">Understand what triggers episodes and identify early warning signs</div>
+                    <div class="session-activities">
+                        <span class="activity-tag">Trigger Mapping</span>
+                        <span class="activity-tag">Warning Signs</span>
+                        <span class="activity-tag">Action Planning</span>
+                    </div>
+                </div>
+
+                <!-- Session 4 -->
+                <div class="session-card" onclick="openSession(4)">
+                    <div class="session-number">4</div>
+                    <div class="session-title">Treatment Toolkit</div>
+                    <div class="session-description">Explore medications, therapy options, and lifestyle strategies</div>
+                    <div class="session-activities">
+                        <span class="activity-tag">Medication Guide</span>
+                        <span class="activity-tag">Therapy Types</span>
+                        <span class="activity-tag">Wellness Hacks</span>
+                    </div>
+                </div>
+
+                <!-- Session 5 -->
+                <div class="session-card" onclick="openSession(5)">
+                    <div class="session-number">5</div>
+                    <div class="session-title">Relationships & Crisis Planning</div>
+                    <div class="session-description">Build communication skills and create your safety plan</div>
+                    <div class="session-activities">
+                        <span class="activity-tag">Communication</span>
+                        <span class="activity-tag">Boundaries</span>
+                        <span class="activity-tag">Crisis Plan</span>
+                    </div>
+                </div>
+
+                <!-- Session 6 -->
+                <div class="session-card" onclick="openSession(6)">
+                    <div class="session-number">6</div>
+                    <div class="session-title">Living Well & Sustaining Gains</div>
+                    <div class="session-description">Create your wellness toolbox and plan for long-term success</div>
+                    <div class="session-activities">
+                        <span class="activity-tag">Goal Setting</span>
+                        <span class="activity-tag">Wellness Tools</span>
+                        <span class="activity-tag">Relapse Prevention</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Individual Session Content -->
+        <div id="session-1-content" class="session-content">
+            <button class="back-button" onclick="backToSessions()">← Back to Sessions</button>
+            <h2>Session 1: Foundations & Myth-Busting</h2>
+            
+            <div class="interactive-section">
+                <h3 class="interactive-title">🎯 Myth or Reality Quiz</h3>
+                <p>Test your knowledge about bipolar disorder. Click on each statement to reveal the answer.</p>
+                <div class="quiz-option" onclick="toggleAnswer(this)">
+                    <strong>Statement: Bipolar disorder is just mood swings everyone has.</strong>
+                    <div style="display: none; margin-top: 1rem; color: var(--error-gentle);">
+                        <strong>Myth!</strong> Bipolar disorder involves extreme mood episodes that significantly impact daily functioning, lasting days to weeks, not normal mood variations.
+                    </div>
+                </div>
+                <div class="quiz-option" onclick="toggleAnswer(this)">
+                    <strong>Statement: Bipolar disorder can be effectively managed with treatment.</strong>
+                    <div style="display: none; margin-top: 1rem; color: var(--success-green);">
+                        <strong>Reality!</strong> With proper treatment including medication, therapy, and lifestyle management, many people with bipolar disorder lead fulfilling lives.
+                    </div>
+                </div>
+                <div class="quiz-option" onclick="toggleAnswer(this)">
+                    <strong>Statement: People with bipolar disorder can't hold jobs or relationships.</strong>
+                    <div style="display: none; margin-top: 1rem; color: var(--error-gentle);">
+                        <strong>Myth!</strong> Many successful professionals, artists, and leaders have bipolar disorder and maintain careers and relationships.
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-section">
+                <h3 class="interactive-title">📊 Understanding the Types</h3>
+                <p>Bipolar disorder includes several types. Click on each to learn more:</p>
+                
+                <div style="margin-top: 1rem;">
+                    <div class="quiz-option" onclick="toggleTypeInfo('bipolar1')" style="cursor: pointer; margin-bottom: 1rem;">
+                        <strong>🔹 Bipolar I: At least one manic episode, may include depression</strong>
+                        <div id="bipolar1-info" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--neutral-safe); border-radius: 8px;">
+                            <h4 style="color: var(--primary-calm); margin-bottom: 0.5rem;">Bipolar I Disorder - Deep Dive</h4>
+                            <p style="margin-bottom: 1rem;">Bipolar I is characterized by at least one full manic episode that lasts at least 7 days or requires hospitalization. This is the most severe form of bipolar disorder.</p>
+                            
+                            <strong>Key Features:</strong>
+                            <ul style="margin: 0.5rem 0 1rem 1.5rem;">
+                                <li>Manic episodes may include psychotic features (hallucinations or delusions)</li>
+                                <li>Depression is common but not required for diagnosis</li>
+                                <li>Episodes significantly impair work, social, or personal functioning</li>
+                                <li>Between episodes, many people return to normal functioning</li>
+                            </ul>
+                            
+                            <p style="background: white; padding: 0.8rem; border-radius: 5px; border-left: 3px solid var(--accent-hope);">
+                                <strong>Hope Note:</strong> With proper treatment, people with Bipolar I can achieve long-term stability and lead fulfilling lives.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-option" onclick="toggleTypeInfo('bipolar2')" style="cursor: pointer; margin-bottom: 1rem;">
+                        <strong>🔹 Bipolar II: Hypomanic episodes and major depression</strong>
+                        <div id="bipolar2-info" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--neutral-safe); border-radius: 8px;">
+                            <h4 style="color: var(--primary-calm); margin-bottom: 0.5rem;">Bipolar II Disorder - Deep Dive</h4>
+                            <p style="margin-bottom: 1rem;">Bipolar II involves hypomanic episodes (less severe than mania) alternating with major depressive episodes. Often misdiagnosed as depression alone.</p>
+                            
+                            <strong>Key Features:</strong>
+                            <ul style="margin: 0.5rem 0 1rem 1.5rem;">
+                                <li>Hypomania lasts at least 4 days</li>
+                                <li>Depression tends to be more frequent and longer-lasting</li>
+                                <li>No psychotic features during mood episodes</li>
+                                <li>Functioning may be enhanced during hypomania</li>
+                            </ul>
+                            
+                            <p style="background: white; padding: 0.8rem; border-radius: 5px; border-left: 3px solid var(--accent-hope);">
+                                <strong>Hope Note:</strong> Bipolar II is highly treatable. Many people find the right medication and therapy combination to prevent both highs and lows.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-option" onclick="toggleTypeInfo('cyclothymic')" style="cursor: pointer; margin-bottom: 1rem;">
+                        <strong>🔹 Cyclothymic: Chronic mood fluctuations for 2+ years</strong>
+                        <div id="cyclothymic-info" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--neutral-safe); border-radius: 8px;">
+                            <h4 style="color: var(--primary-calm); margin-bottom: 0.5rem;">Cyclothymic Disorder - Deep Dive</h4>
+                            <p style="margin-bottom: 1rem;">Cyclothymia involves chronic, fluctuating mood disturbances with numerous periods of hypomanic and depressive symptoms that don't meet full episode criteria.</p>
+                            
+                            <p style="background: white; padding: 0.8rem; border-radius: 5px; border-left: 3px solid var(--accent-hope);">
+                                <strong>Hope Note:</strong> While cyclothymia is chronic, mood stabilizers and therapy can significantly smooth out the ups and downs, leading to greater stability.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-section">
+                <h3 class="interactive-title">💬 Stigma Reflection</h3>
+                
+                <div class="quiz-option" onclick="toggleStigmaInfo()" style="cursor: pointer; margin-bottom: 1rem; background: linear-gradient(135deg, #FFF3E0, #FFE0B2);">
+                    <strong>❓ What is Stigma? (Click to understand)</strong>
+                    <div id="stigma-info" style="display: none; margin-top: 1rem; padding: 1rem; background: white; border-radius: 8px;">
+                        <h4 style="color: var(--primary-calm); margin-bottom: 0.5rem;">Understanding Stigma</h4>
+                        
+                        <p style="margin-bottom: 1rem;"><strong>Stigma</strong> is when people view you negatively because of a distinguishing characteristic or trait that's thought to be a disadvantage.</p>
+                        
+                        <strong>Types of Stigma:</strong>
+                        <ul style="margin: 0.5rem 0 1rem 1.5rem;">
+                            <li><strong>Public Stigma:</strong> Society's negative attitudes</li>
+                            <li><strong>Self-Stigma:</strong> When you internalize these attitudes</li>
+                            <li><strong>Institutional Stigma:</strong> Policies that discriminate</li>
+                            <li><strong>Label Avoidance:</strong> Not seeking help to avoid being labeled</li>
+                        </ul>
+                        
+                        <p style="background: var(--secondary-warm); padding: 0.8rem; border-radius: 5px; margin-top: 1rem;">
+                            <strong>Remember:</strong> Stigma is based on ignorance, not truth. Your worth isn't diminished by having bipolar disorder.
+                        </p>
+                    </div>
+                </div>
+                
+                <p style="margin: 1rem 0;">Now that you understand stigma, take a moment to reflect on your experiences:</p>
+                <textarea placeholder="Share a time when stigma affected you or someone you know. This is a safe space for reflection." style="width: 100%; min-height: 120px; padding: 1rem; border-radius: 10px; border: 1px solid var(--border-subtle); font-family: inherit; line-height: 1.6;"></textarea>
+            </div>
+        </div>
+
+        <div id="session-2-content" class="session-content">
+            <button class="back-button" onclick="backToSessions()">← Back to Sessions</button>
+            <h2>Session 2: Spotting the Episode</h2>
+            
+            <div class="interactive-section">
+                <h3 class="interactive-title">🌡️ Mood Thermometer</h3>
+                <p>Click on each mood state to learn about its characteristics:</p>
+                <div class="mood-thermometer">
+                    <div class="mood-level euthymia" onclick="showMoodInfo('euthymia')">
+                        <strong>Euthymia</strong>
+                        <div>Balanced</div>
+                    </div>
+                    <div class="mood-level hypomania" onclick="showMoodInfo('hypomania')">
+                        <strong>Hypomania</strong>
+                        <div>Elevated</div>
+                    </div>
+                    <div class="mood-level mania" onclick="showMoodInfo('mania')">
+                        <strong>Mania</strong>
+                        <div>Extreme High</div>
+                    </div>
+                    <div class="mood-level depression" onclick="showMoodInfo('depression')">
+                        <strong>Depression</strong>
+                        <div>Low</div>
+                    </div>
+                    <div class="mood-level mixed" onclick="showMoodInfo('mixed')">
+                        <strong>Mixed</strong>
+                        <div>Combined</div>
+                    </div>
+                </div>
+                <div id="mood-info" style="margin-top: 2rem; padding: 1.5rem; background: white; border-radius: 10px; display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Placeholder content for remaining sessions -->
+        <div id="session-3-content" class="session-content">
+            <button class="back-button" onclick="backToSessions()">← Back to Sessions</button>
+            <h2>Session 3: Causes, Triggers & Warning Signs</h2>
+            <p>Content for Session 3 will be developed here...</p>
+        </div>
+
+        <div id="session-4-content" class="session-content">
+            <button class="back-button" onclick="backToSessions()">← Back to Sessions</button>
+            <h2>Session 4: Treatment Toolkit</h2>
+            <p>Content for Session 4 will be developed here...</p>
+        </div>
+
+        <div id="session-5-content" class="session-content">
+            <button class="back-button" onclick="backToSessions()">← Back to Sessions</button>
+            <h2>Session 5: Relationships & Crisis Planning</h2>
+            <p>Content for Session 5 will be developed here...</p>
+        </div>
+
+        <div id="session-6-content" class="session-content">
+            <button class="back-button" onclick="backToSessions()">← Back to Sessions</button>
+            <h2>Session 6: Living Well & Sustaining Gains</h2>
+            <p>Content for Session 6 will be developed here...</p>
+        </div>
+
+        <!-- Resources Section -->
+        <div id="resources-section" class="section" style="display: none;">
+            <h2 style="color: var(--primary-calm); margin-bottom: 2rem;">Essential Resources</h2>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">📚</div>
+                    <div class="resource-title">Educational Materials</div>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">NIMH Bipolar Disorder Brochure</p>
+                    <a href="#" class="resource-link">Download PDF →</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">📱</div>
+                    <div class="resource-title">Mood Tracking Apps</div>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">eMoods, Daylio, Moodpath</p>
+                    <a href="#" class="resource-link">Compare Apps →</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🤝</div>
+                    <div class="resource-title">Support Groups</div>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">DBSA, NAMI Support</p>
+                    <a href="#" class="resource-link">Find Groups →</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">📖</div>
+                    <div class="resource-title">Recommended Reading</div>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Bipolar Disorder Survival Guide</p>
+                    <a href="#" class="resource-link">Book List →</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🧘</div>
+                    <div class="resource-title">Wellness Tools</div>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Meditation, Sleep Hygiene</p>
+                    <a href="#" class="resource-link">Explore Tools →</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">👨‍⚕️</div>
+                    <div class="resource-title">Find Providers</div>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Local psychiatrists & therapists</p>
+                    <a href="#" class="resource-link">Provider Directory →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crisis Plan Section -->
+        <div id="crisis-section" class="section" style="display: none;">
+            <div class="crisis-box">
+                <h2 class="crisis-title">⚠️ Crisis Support Plan</h2>
+                <p style="margin-bottom: 1.5rem;">If you or someone you know is in crisis, immediate help is available:</p>
+                
+                <div class="crisis-number">988</div>
+                <p style="text-align: center; margin-bottom: 2rem;">Suicide & Crisis Lifeline - Available 24/7</p>
+                
+                <div style="background: white; border-radius: 10px; padding: 1.5rem; margin: 1rem 0;">
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem;">My Warning Signs</h3>
+                    <textarea placeholder="List your personal warning signs here..." aria-label="Warning signs"></textarea>
+                </div>
+                
+                <div style="background: white; border-radius: 10px; padding: 1.5rem; margin: 1rem 0;">
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem;">My Support Contacts</h3>
+                    <input type="text" placeholder="Emergency Contact 1" aria-label="Emergency Contact 1">
+                    <input type="text" placeholder="Emergency Contact 2" aria-label="Emergency Contact 2" style="margin-top: 0.5rem;">
+                    <input type="text" placeholder="Healthcare Provider" aria-label="Healthcare Provider" style="margin-top: 0.5rem;">
+                </div>
+                
+                <div style="background: white; border-radius: 10px; padding: 1.5rem; margin: 1rem 0;">
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem;">Coping Strategies</h3>
+                    <textarea placeholder="List strategies that help you feel safe..." aria-label="Coping strategies"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div id="progress-section" class="section" style="display: none;">
+            <div class="progress-tracker">
+                <h2 style="color: var(--primary-calm); margin-bottom: 1.5rem;">Your Learning Journey</h2>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem;">Sessions Completed</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-bar">0%</div>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin: 2rem 0;">
+                    <div style="text-align: center; padding: 1rem; background: var(--neutral-safe); border-radius: 10px;">
+                        <div style="font-size: 2rem; color: var(--primary-calm);" id="sessions-count">0</div>
+                        <div style="color: var(--text-secondary);">Sessions</div>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: var(--neutral-safe); border-radius: 10px;">
+                        <div style="font-size: 2rem; color: var(--accent-hope);" id="activities-count">0</div>
+                        <div style="color: var(--text-secondary);">Activities</div>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: var(--neutral-safe); border-radius: 10px;">
+                        <div style="font-size: 2rem; color: var(--success-green);" id="resources-count">0</div>
+                        <div style="color: var(--text-secondary);">Resources</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem;">My Goals</h3>
+                    <div style="background: white; padding: 1.5rem; border-radius: 10px;">
+                        <div style="margin-bottom: 0.8rem;">
+                            <input type="checkbox" id="goal1" style="margin-right: 0.5rem;">
+                            <label for="goal1">Complete all 6 sessions</label>
+                        </div>
+                        <div style="margin-bottom: 0.8rem;">
+                            <input type="checkbox" id="goal2" style="margin-right: 0.5rem;">
+                            <label for="goal2">Create my crisis plan</label>
+                        </div>
+                        <div style="margin-bottom: 0.8rem;">
+                            <input type="checkbox" id="goal3" style="margin-right: 0.5rem;">
+                            <label for="goal3">Start mood tracking</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="goal4" style="margin-right: 0.5rem;">
+                            <label for="goal4">Build my wellness toolbox</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Created with care by Brian Nuckols | For educational purposes only</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">This tool supplements but does not replace professional mental health treatment</p>
+    </footer>
+
+    <script>
+        // State management
+        let completedSessions = [];
+        let completedActivities = 0;
+        let accessedResources = 0;
+
+        // Navigation functions
+        function showSection(sectionName, navElement) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('.session-content').forEach(s => s.classList.remove('active'));
+            
+            // Show selected section
+            const section = document.getElementById(sectionName + '-section');
+            if (section) {
+                section.style.display = 'block';
+            }
+            
+            // Update nav pills
+            if (navElement) {
+                document.querySelectorAll('.nav-pill').forEach(pill => pill.classList.remove('active'));
+                navElement.classList.add('active');
+            }
+            
+            // Scroll to top on section change
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Session functions
+        function openSession(sessionNum) {
+            const sessionsSection = document.getElementById('sessions-section');
+            const sessionContent = document.getElementById('session-' + sessionNum + '-content');
+            
+            if (sessionsSection && sessionContent) {
+                sessionsSection.style.display = 'none';
+                sessionContent.classList.add('active');
+                updateProgress(sessionNum);
+                
+                // Scroll to top when opening session
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function backToSessions() {
+            document.querySelectorAll('.session-content').forEach(s => s.classList.remove('active'));
+            const sessionsSection = document.getElementById('sessions-section');
+            if (sessionsSection) {
+                sessionsSection.style.display = 'block';
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Interactive elements
+        function toggleAnswer(element) {
+            const answer = element.querySelector('div');
+            if (answer) {
+                if (answer.style.display === 'none' || !answer.style.display) {
+                    answer.style.display = 'block';
+                    element.classList.add('selected');
+                    completedActivities++;
+                    updateActivityCount();
+                } else {
+                    answer.style.display = 'none';
+                    element.classList.remove('selected');
+                }
+            }
+        }
+
+        function toggleTypeInfo(type) {
+            const info = document.getElementById(type + '-info');
+            if (!info) return;
+            
+            const allInfos = document.querySelectorAll('[id$="-info"]');
+            
+            // Close other open type infos for better UX
+            allInfos.forEach(el => {
+                if (el.id !== type + '-info' && el.id !== 'stigma-info' && el.id !== 'mood-info') {
+                    el.style.display = 'none';
+                }
+            });
+            
+            if (info.style.display === 'none' || !info.style.display) {
+                info.style.display = 'block';
+                // Smooth scroll to the expanded content
+                setTimeout(() => {
+                    info.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            } else {
+                info.style.display = 'none';
+            }
+        }
+
+        function toggleStigmaInfo() {
+            const info = document.getElementById('stigma-info');
+            if (!info) return;
+            
+            if (info.style.display === 'none' || !info.style.display) {
+                info.style.display = 'block';
+                // Smooth scroll to the expanded content
+                setTimeout(() => {
+                    info.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            } else {
+                info.style.display = 'none';
+            }
+        }
+
+        function showMoodInfo(mood) {
+            const info = document.getElementById('mood-info');
+            if (!info) return;
+            
+            const moodData = {
+                'euthymia': {
+                    title: 'Euthymia (Balanced Mood)',
+                    description: 'A stable, balanced emotional state. You feel "normal" and can function well in daily life. This is the goal of treatment.',
+                    symptoms: ['Stable mood', 'Normal energy levels', 'Clear thinking', 'Regular sleep patterns']
+                },
+                'hypomania': {
+                    title: 'Hypomania',
+                    description: 'An elevated mood that\'s less severe than mania. You may feel very productive but others notice changes.',
+                    symptoms: ['Increased energy', 'Less need for sleep (3-4 hours)', 'More talkative', 'Increased confidence', 'More social']
+                },
+                'mania': {
+                    title: 'Mania',
+                    description: 'A severely elevated mood that impairs functioning and may require hospitalization.',
+                    symptoms: ['Little to no sleep', 'Racing thoughts', 'Grandiose ideas', 'Risky behavior', 'May have psychosis']
+                },
+                'depression': {
+                    title: 'Depression',
+                    description: 'A persistent low mood that affects all areas of life.',
+                    symptoms: ['Persistent sadness', 'Loss of interest', 'Fatigue', 'Sleep changes', 'Concentration problems', 'Hopelessness']
+                },
+                'mixed': {
+                    title: 'Mixed Episode',
+                    description: 'Experiencing symptoms of both mania/hypomania and depression simultaneously.',
+                    symptoms: ['High energy with sad mood', 'Racing thoughts with hopelessness', 'Agitation', 'Higher suicide risk']
+                }
+            };
+
+            const data = moodData[mood];
+            if (data) {
+                info.innerHTML = `
+                    <h4 style="color: var(--primary-calm); margin-bottom: 1rem;">${data.title}</h4>
+                    <p style="margin-bottom: 1rem;">${data.description}</p>
+                    <strong>Common symptoms:</strong>
+                    <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                        ${data.symptoms.map(s => `<li>${s}</li>`).join('')}
+                    </ul>
+                `;
+                info.style.display = 'block';
+            }
+        }
+
+        // Progress tracking
+        function updateProgress(sessionNum) {
+            if (!completedSessions.includes(sessionNum)) {
+                completedSessions.push(sessionNum);
+                const percentage = (completedSessions.length / 6) * 100;
+                const progressBar = document.getElementById('progress-bar');
+                const sessionsCount = document.getElementById('sessions-count');
+                
+                if (progressBar) {
+                    progressBar.style.width = percentage + '%';
+                    progressBar.textContent = Math.round(percentage) + '%';
+                }
+                
+                if (sessionsCount) {
+                    sessionsCount.textContent = completedSessions.length;
+                }
+                
+                // Save to localStorage
+                saveData();
+            }
+        }
+
+        function updateActivityCount() {
+            const activitiesCount = document.getElementById('activities-count');
+            if (activitiesCount) {
+                activitiesCount.textContent = completedActivities;
+            }
+            saveData();
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            const appData = {
+                completedSessions: completedSessions,
+                completedActivities: completedActivities,
+                accessedResources: accessedResources,
+                crisisData: {
+                    warningSigngs: document.querySelector('[placeholder*="warning signs"]')?.value || '',
+                    contacts: Array.from(document.querySelectorAll('[placeholder*="Contact"], [placeholder*="Provider"]')).map(el => el.value),
+                    strategies: document.querySelector('[placeholder*="strategies"]')?.value || ''
+                },
+                goals: {
+                    goal1: document.getElementById('goal1')?.checked || false,
+                    goal2: document.getElementById('goal2')?.checked || false,
+                    goal3: document.getElementById('goal3')?.checked || false,
+                    goal4: document.getElementById('goal4')?.checked || false
+                }
+            };
+            localStorage.setItem('bipolarAppData', JSON.stringify(appData));
+        }
+
+        // Load saved data on page load
+        function loadData() {
+            const savedData = localStorage.getItem('bipolarAppData');
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    
+                    // Restore progress
+                    completedSessions = data.completedSessions || [];
+                    completedActivities = data.completedActivities || 0;
+                    accessedResources = data.accessedResources || 0;
+                    
+                    // Update UI
+                    const percentage = (completedSessions.length / 6) * 100;
+                    const progressBar = document.getElementById('progress-bar');
+                    if (progressBar) {
+                        progressBar.style.width = percentage + '%';
+                        progressBar.textContent = Math.round(percentage) + '%';
+                    }
+                    
+                    const sessionsCount = document.getElementById('sessions-count');
+                    if (sessionsCount) sessionsCount.textContent = completedSessions.length;
+                    
+                    const activitiesCount = document.getElementById('activities-count');
+                    if (activitiesCount) activitiesCount.textContent = completedActivities;
+                    
+                    const resourcesCount = document.getElementById('resources-count');
+                    if (resourcesCount) resourcesCount.textContent = accessedResources;
+                    
+                    // Restore goals
+                    if (data.goals) {
+                        Object.keys(data.goals).forEach(goalId => {
+                            const checkbox = document.getElementById(goalId);
+                            if (checkbox) checkbox.checked = data.goals[goalId];
+                        });
+                    }
+                    
+                    console.log('Previous session data loaded successfully');
+                } catch (e) {
+                    console.error('Error loading saved data:', e);
+                }
+            }
+        }
+
+        // Auto-save when user types
+        document.addEventListener('input', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                saveData();
+            }
+        });
+
+        // Track resource access
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('resource-link')) {
+                accessedResources++;
+                const resourcesCount = document.getElementById('resources-count');
+                if (resourcesCount) {
+                    resourcesCount.textContent = accessedResources;
+                }
+                saveData();
+            }
+        });
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+        });
+
+        // Handle mobile menu responsiveness
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                // Swiped left - could navigate to next section
+            }
+            if (touchEndX > touchStartX + 50) {
+                // Swiped right - could navigate to previous section
+            }
+        }
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+    </script>
+</body>
+</html>
